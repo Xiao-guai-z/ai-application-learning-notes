@@ -26,3 +26,9 @@
 ## 内容维护
 
 新增笔记或知识点补充前，先向用户提出建议并取得确认，再修改页面；未经确认不发布到 GitHub。
+
+
+## Skills
+
+- [Expense Ledger Builder 预览](skills/expense-ledger-builder/preview.html)
+- [Expense Ledger Builder 规范](skills/expense-ledger-builder/SKILL.md)
