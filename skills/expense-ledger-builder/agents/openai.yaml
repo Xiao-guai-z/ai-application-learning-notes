@@ -1,0 +1,5 @@
+interface:
+  display_name: "璁拌处搴旂敤鐢熸垚鍣?
+  short_description: "鏋勫缓鍙儴缃插埌 GitHub Pages 鐨勬湰鍦颁紭鍏堜腑鏂囪璐﹀簲鐢?
+  brand_color: "#256B5B"
+  default_prompt: "Use $expense-ledger-builder to build a Chinese personal expense tracker deployable to GitHub Pages."
