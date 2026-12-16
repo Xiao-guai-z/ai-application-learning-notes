@@ -2,7 +2,7 @@
 
 一个可安装、可调用、可复现的 Codex Skill。它读取空间对齐的逐年土壤属性 GeoTIFF，逐像元计算 **Theil–Sen 斜率**与**双侧 Mann–Kendall 检验**，输出年度统计、空间分布图、斜率图、显著性分类图和中文报告。
 
-**公开演示：** [土时 · 土壤 pH 时空演变诊断](https://xiao-guai-z.github.io/ai-application-learning-notes/soil-spatiotemporal-trends/) · **论文：** [Li et al. (2025), Geoscience Data Journal, e70012](https://doi.org/10.1002/gdj3.70012) · **数据：** [Zenodo 13978751](https://doi.org/10.5281/zenodo.13978751)
+**公开演示：** [土时 · 土壤 pH 时空演变诊断](https://xiao-guai-z.github.io/ai-application-learning-notes/soil-spatiotemporal-trends/docs/) · **论文：** [Li et al. (2025), Geoscience Data Journal, e70012](https://doi.org/10.1002/gdj3.70012) · **数据：** [Zenodo 13978751](https://doi.org/10.5281/zenodo.13978751)
 
 ## 真实演示
 
