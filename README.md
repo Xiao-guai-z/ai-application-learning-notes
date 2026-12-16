@@ -32,3 +32,6 @@
 
 - [Expense Ledger Builder 预览](skills/expense-ledger-builder/preview.html)
 - [Expense Ledger Builder 规范](skills/expense-ledger-builder/SKILL.md)
+- [土时 · 土壤 pH 时空演变诊断 Skill 演示](soil-spatiotemporal-trends/)
+- [土壤属性时空趋势诊断 Skill 说明](soil-spatiotemporal-trends/skills/soil-spatiotemporal-trends/SKILL.md)
+- [真实复算报告](soil-spatiotemporal-trends/demo/outputs/report.md)

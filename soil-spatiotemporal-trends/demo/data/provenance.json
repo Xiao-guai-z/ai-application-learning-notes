@@ -1,0 +1,47 @@
+{
+  "dataset": {
+    "title": "A spatiotemporal dataset of soil properties in Northeast China based on soil sampling and interpolation from 2009 to 2020",
+    "repository": "Zenodo",
+    "record": "13978751",
+    "doi": "10.5281/zenodo.13978751",
+    "url": "https://doi.org/10.5281/zenodo.13978751",
+    "publication_date": "2024-10-23",
+    "creator": "Li, Shuzhen",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "original_archive": "dataset.rar",
+    "original_archive_bytes": 3506724,
+    "original_archive_md5": "9cb8345071e0e61d7ccf0fcd4d3854b4",
+    "subset": "12 unmodified annual rasters: dataset/PH_UTM_Zone52_2009.tif through PH_UTM_Zone52_2020.tif",
+    "description": "Annual 500 m soil pH surfaces reconstructed by the dataset authors with spatiotemporal kriging."
+  },
+  "literature": {
+    "title": "A Spatiotemporal Dataset of Soil Properties in Northeast China Based on Soil Sampling and Interpolation From 2009 to 2020",
+    "authors": ["Shuzhen Li", "Jieyong Wang", "Xu Lin", "Yaqun Liu"],
+    "journal": "Geoscience Data Journal",
+    "year": 2025,
+    "volume": "12",
+    "issue": "3",
+    "article_number": "e70012",
+    "published_online": "2025-06-01",
+    "doi": "10.1002/gdj3.70012",
+    "url": "https://doi.org/10.1002/gdj3.70012",
+    "publisher_url": "https://rmets.onlinelibrary.wiley.com/doi/full/10.1002/gdj3.70012",
+    "license": "CC BY 4.0",
+    "open_access": true,
+    "role": "Primary-source literature and benchmark for the demonstration"
+  },
+  "demo": {
+    "design": "Independent reanalysis of the authors' published annual pH rasters",
+    "scope": "Trend estimation and pixel-level Mann-Kendall diagnostics; no re-interpolation or causal attribution",
+    "benchmark": {
+      "reported_z_rule": "Z < -2.58 for significant decrease; Z > 2.58 for significant increase",
+      "reported_decreasing_area_km2": 1803.75,
+      "reported_increasing_area_km2": 1633.50,
+      "reported_decreasing_share_pct": 49.02,
+      "reported_increasing_share_pct": 44.39,
+      "reported_mean_2009": 7.205,
+      "reported_mean_2020": 7.203
+    }
+  }
+}

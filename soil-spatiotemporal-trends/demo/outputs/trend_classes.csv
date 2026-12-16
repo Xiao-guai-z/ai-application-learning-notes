@@ -1,0 +1,4 @@
+﻿code,name,label_zh,count,share_pct,area_km2,median_slope
+-1,significant_decrease,显著下降,7215,49.0649438966338,1803.75,-0.0027762447084699357
+0,no_significant_trend,无显著单调趋势,956,6.5011900714042845,239.0,6.871564047677176e-06
+1,significant_increase,显著上升,6534,44.43386603196192,1633.5,0.002638147558484759

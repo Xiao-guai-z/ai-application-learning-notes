@@ -1,0 +1,5 @@
+interface:
+  display_name: "土壤属性时空趋势诊断"
+  short_description: "逐像元识别多年土壤栅格的变化方向、统计显著性与空间分异，输出可复现图表与报告"
+  brand_color: "#176B5B"
+  default_prompt: "使用 $soil-spatiotemporal-trends 分析这组逐年土壤 pH 栅格，检验像元趋势并生成可复现图表。"

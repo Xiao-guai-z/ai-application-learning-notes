@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-16T15:41:46+00:00",
+  "analysis": {
+    "property": "soil pH",
+    "unit": "pH units",
+    "alpha": 0.01,
+    "normal_critical_value_approx": 2.5758293035489004,
+    "slope_method": "Theil-Sen median of all year-pair slopes",
+    "test": "two-sided Mann-Kendall with tie and continuity correction",
+    "footprint": "pixels valid in every selected year"
+  },
+  "inputs": [
+    {
+      "year": 2009,
+      "file": "PH_UTM_Zone52_2009.tif",
+      "sha256": "1b2a187b10c53721ba12fde7d65c0b97aadb292c505fd947160154acf21a32dd"
+    },
+    {
+      "year": 2010,
+      "file": "PH_UTM_Zone52_2010.tif",
+      "sha256": "c76c1fa23d5bb0fc6d0a0d2729cfadc35db3b48e776466372ed6f2323e4158f4"
+    },
+    {
+      "year": 2011,
+      "file": "PH_UTM_Zone52_2011.tif",
+      "sha256": "64f027a2b7b61bf0b266208002703aedbe6befebef53e7e37e805d447e854b10"
+    },
+    {
+      "year": 2012,
+      "file": "PH_UTM_Zone52_2012.tif",
+      "sha256": "4d709350c12decbb36a55f92692e019bab668877e414d9fb6fc6782cb541e04e"
+    },
+    {
+      "year": 2013,
+      "file": "PH_UTM_Zone52_2013.tif",
+      "sha256": "e781f254762f503971726940cc830d9c9fcc57d77dcd67fc4c8a75594bd98a56"
+    },
+    {
+      "year": 2014,
+      "file": "PH_UTM_Zone52_2014.tif",
+      "sha256": "4cef2fd0412767c89ce5409dc40071c873875809674b63d6d54e73bcac72ffb0"
+    },
+    {
+      "year": 2015,
+      "file": "PH_UTM_Zone52_2015.tif",
+      "sha256": "33d27fa15875c3a9fba28917582fe0dbcbc59d224f7675f94a9d8aa230b7c842"
+    },
+    {
+      "year": 2016,
+      "file": "PH_UTM_Zone52_2016.tif",
+      "sha256": "d9f602fdefc98fd75f8ddf734115940b512be063f5950cb78f4584d0dfbb6d03"
+    },
+    {
+      "year": 2017,
+      "file": "PH_UTM_Zone52_2017.tif",
+      "sha256": "339f8889b32de48d8580ae07034a10b0e3c463a09e3c36b4838981434be63302"
+    },
+    {
+      "year": 2018,
+      "file": "PH_UTM_Zone52_2018.tif",
+      "sha256": "bf65590442f6d22e94fc8a0a75d887a043e52e2c3bf762294e9134cf05313fe8"
+    },
+    {
+      "year": 2019,
+      "file": "PH_UTM_Zone52_2019.tif",
+      "sha256": "e6de9530a63dde29754cc5e6b09d3e45118e98272d87bd2e5e2cd7d97eec32aa"
+    },
+    {
+      "year": 2020,
+      "file": "PH_UTM_Zone52_2020.tif",
+      "sha256": "566e17fd28cd9397de30a6acc952a9bc8865e6c00381c767abd5f41162b748be"
+    }
+  ],
+  "grid": {
+    "rows": 174,
+    "cols": 133,
+    "total_cells": 23142,
+    "common_valid_cells": 14705,
+    "common_valid_share_of_grid_pct": 63.54247688185982,
+    "pixel_area_km2": 0.25,
+    "area_basis": "projected-grid-tag (coordinate units assumed metres)",
+    "xres": 500.0,
+    "yres": 500.0,
+    "origin_x": 187089.06022478477,
+    "origin_y": 5330029.35527093,
+    "crs_type": 1,
+    "epsg": 32652,
+    "common_valid_area_km2": 3676.25
+  },
+  "annual": [
+    {
+      "year": 2009,
+      "valid_cells": 14705,
+      "coverage_pct_of_grid": 63.54247688185982,
+      "available_mean": 7.20469312457072,
+      "available_median": 7.200037956237793,
+      "available_sd": 0.16571562578292634,
+      "available_min": 6.645683288574219,
+      "available_max": 7.713926315307617,
+      "common_core_mean": 7.20469312457072,
+      "covered_area_km2": 3676.25
+    },
+    {
+      "year": 2010,
+      "valid_cells": 14705,
+      "coverage_pct_of_grid": 63.54247688185982,
+      "available_mean": 7.204676627139987,
+      "available_median": 7.199910640716553,
+      "available_sd": 0.16514548537294005,
+      "available_min": 6.650515079498291,
+      "available_max": 7.709421157836914,
+      "common_core_mean": 7.204676627139987,
+      "covered_area_km2": 3676.25
+    },
+    {
+      "year": 2011,
+      "valid_cells": 14705,
+      "coverage_pct_of_grid": 63.54247688185982,
+      "available_mean": 7.2046306899679395,
+      "available_median": 7.199843406677246,
+      "available_sd": 0.16362651701314526,
+      "available_min": 6.662164211273193,
+      "available_max": 7.699252605438232,
+      "common_core_mean": 7.2046306899679395,
+      "covered_area_km2": 3676.25
+    },
+    {
+      "year": 2012,
+      "valid_cells": 14705,
+      "coverage_pct_of_grid": 63.54247688185982,
+      "available_mean": 7.2045518772328885,
+      "available_median": 7.199369430541992,
+      "available_sd": 0.161386558691874,
+      "available_min": 6.677685260772705,
+      "available_max": 7.686198711395264,
+      "common_core_mean": 7.2045518772328885,
+      "covered_area_km2": 3676.25
+    },
+    {
+      "year": 2013,
+      "valid_cells": 14705,
+      "coverage_pct_of_grid": 63.54247688185982,
+      "available_mean": 7.204438800156745,
+      "available_median": 7.19911527633667,
+      "available_sd": 0.15858405186395708,
+      "available_min": 6.695358753204346,
+      "available_max": 7.672041416168213,
+      "common_core_mean": 7.204438800156745,
+      "covered_area_km2": 3676.25
+    },
+    {
+      "year": 2014,
+      "valid_cells": 14705,
+      "coverage_pct_of_grid": 63.54247688185982,
+      "available_mean": 7.204292641801519,
+      "available_median": 7.198427200317383,
+      "available_sd": 0.15535995508905645,
+      "available_min": 6.713966369628906,
+      "available_max": 7.657019138336182,
+      "common_core_mean": 7.204292641801519,
+      "covered_area_km2": 3676.25
+    },
+    {
+      "year": 2015,
+      "valid_cells": 14705,
+      "coverage_pct_of_grid": 63.54247688185982,
+      "available_mean": 7.204114672619646,
+      "available_median": 7.1980133056640625,
+      "available_sd": 0.15180562057168245,
+      "available_min": 6.732565879821777,
+      "available_max": 7.64152193069458,
+      "common_core_mean": 7.204114672619646,
+      "covered_area_km2": 3676.25
+    },
+    {
+      "year": 2016,
+      "valid_cells": 14705,
+      "coverage_pct_of_grid": 63.54247688185982,
+      "available_mean": 7.203907178478636,
+      "available_median": 7.197233200073242,
+      "available_sd": 0.1480018459187273,
+      "available_min": 6.750594139099121,
+      "available_max": 7.625798225402832,
+      "common_core_mean": 7.203907178478636,
+      "covered_area_km2": 3676.25
+    },
+    {
+      "year": 2017,
+      "valid_cells": 14705,
+      "coverage_pct_of_grid": 63.54247688185982,
+      "available_mean": 7.203672151977373,
+      "available_median": 7.1961469650268555,
+      "available_sd": 0.1440068229419895,
+      "available_min": 6.767688751220703,
+      "available_max": 7.609968185424805,
+      "common_core_mean": 7.203672151977373,
+      "covered_area_km2": 3676.25
+    },
+    {
+      "year": 2018,
+      "valid_cells": 14705,
+      "coverage_pct_of_grid": 63.54247688185982,
+      "available_mean": 7.203413869798771,
+      "available_median": 7.194994926452637,
+      "available_sd": 0.1399037871690231,
+      "available_min": 6.784600734710693,
+      "available_max": 7.594239234924316,
+      "common_core_mean": 7.203413869798771,
+      "covered_area_km2": 3676.25
+    },
+    {
+      "year": 2019,
+      "valid_cells": 14705,
+      "coverage_pct_of_grid": 63.54247688185982,
+      "available_mean": 7.203135017212132,
+      "available_median": 7.1937689781188965,
+      "available_sd": 0.1357374844502327,
+      "available_min": 6.801216125488281,
+      "available_max": 7.579046249389648,
+      "common_core_mean": 7.203135017212132,
+      "covered_area_km2": 3676.25
+    },
+    {
+      "year": 2020,
+      "valid_cells": 14705,
+      "coverage_pct_of_grid": 63.54247688185982,
+      "available_mean": 7.202839322659241,
+      "available_median": 7.192996978759766,
+      "available_sd": 0.1315594025617876,
+      "available_min": 6.817427158355713,
+      "available_max": 7.564235210418701,
+      "common_core_mean": 7.202839322659241,
+      "covered_area_km2": 3676.25
+    }
+  ],
+  "change": {
+    "first_year": 2009,
+    "last_year": 2020,
+    "available_mean_change": -0.0018538019114791027,
+    "available_mean_change_pct": -0.025730477057474374,
+    "common_core_mean_change": -0.0018538019114791027
+  },
+  "trend": {
+    "slope": {
+      "min": -0.015933632850646973,
+      "p05": -0.007840184257144021,
+      "p25": -0.0027221952165876117,
+      "median": -0.00018433843340192522,
+      "mean": -0.0001761370566295091,
+      "p75": 0.0021896130508846706,
+      "p95": 0.007311338848537867,
+      "max": 0.019657833235604424,
+      "negative_share_pct": 52.2543352601156,
+      "positive_share_pct": 47.74566473988439,
+      "zero_count": 0
+    },
+    "z": {
+      "min": -4.45721562860432,
+      "max": 4.45721562860432
+    },
+    "classes": [
+      {
+        "code": -1,
+        "name": "significant_decrease",
+        "label_zh": "显著下降",
+        "count": 7215,
+        "share_pct": 49.0649438966338,
+        "median_slope": -0.0027762447084699357,
+        "area_km2": 1803.75
+      },
+      {
+        "code": 0,
+        "name": "no_significant_trend",
+        "label_zh": "无显著单调趋势",
+        "count": 956,
+        "share_pct": 6.5011900714042845,
+        "median_slope": 6.871564047677176e-06,
+        "area_km2": 239.0
+      },
+      {
+        "code": 1,
+        "name": "significant_increase",
+        "label_zh": "显著上升",
+        "count": 6534,
+        "share_pct": 44.43386603196192,
+        "median_slope": 0.002638147558484759,
+        "area_km2": 1633.5
+      }
+    ],
+    "multiple_testing_note": "Per-pixel diagnostics; spatial dependence and multiple comparisons are not adjusted."
+  },
+  "warnings": [],
+  "provenance": {
+    "dataset": {
+      "title": "A spatiotemporal dataset of soil properties in Northeast China based on soil sampling and interpolation from 2009 to 2020",
+      "repository": "Zenodo",
+      "record": "13978751",
+      "doi": "10.5281/zenodo.13978751",
+      "url": "https://doi.org/10.5281/zenodo.13978751",
+      "publication_date": "2024-10-23",
+      "creator": "Li, Shuzhen",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "original_archive": "dataset.rar",
+      "original_archive_bytes": 3506724,
+      "original_archive_md5": "9cb8345071e0e61d7ccf0fcd4d3854b4",
+      "subset": "12 unmodified annual rasters: dataset/PH_UTM_Zone52_2009.tif through PH_UTM_Zone52_2020.tif",
+      "description": "Annual 500 m soil pH surfaces reconstructed by the dataset authors with spatiotemporal kriging."
+    },
+    "literature": {
+      "title": "A Spatiotemporal Dataset of Soil Properties in Northeast China Based on Soil Sampling and Interpolation From 2009 to 2020",
+      "authors": [
+        "Shuzhen Li",
+        "Jieyong Wang",
+        "Xu Lin",
+        "Yaqun Liu"
+      ],
+      "journal": "Geoscience Data Journal",
+      "year": 2025,
+      "volume": "12",
+      "issue": "3",
+      "article_number": "e70012",
+      "published_online": "2025-06-01",
+      "doi": "10.1002/gdj3.70012",
+      "url": "https://doi.org/10.1002/gdj3.70012",
+      "publisher_url": "https://rmets.onlinelibrary.wiley.com/doi/full/10.1002/gdj3.70012",
+      "license": "CC BY 4.0",
+      "open_access": true,
+      "role": "Primary-source literature and benchmark for the demonstration"
+    },
+    "demo": {
+      "design": "Independent reanalysis of the authors' published annual pH rasters",
+      "scope": "Trend estimation and pixel-level Mann-Kendall diagnostics; no re-interpolation or causal attribution",
+      "benchmark": {
+        "reported_z_rule": "Z < -2.58 for significant decrease; Z > 2.58 for significant increase",
+        "reported_decreasing_area_km2": 1803.75,
+        "reported_increasing_area_km2": 1633.5,
+        "reported_decreasing_share_pct": 49.02,
+        "reported_increasing_share_pct": 44.39,
+        "reported_mean_2009": 7.205,
+        "reported_mean_2020": 7.203
+      }
+    }
+  },
+  "software": {
+    "python": "3.10.10",
+    "numpy": "1.26.4",
+    "scipy": "1.14.0",
+    "pillow": "10.3.0",
+    "script": "soil_trends.py"
+  }
+}

@@ -1,0 +1,8 @@
+Analyzed 12 years (2009-2020), soil pH, unit=pH units
+Grid 133x174, common valid pixels=14705/23142
+Available-area mean: 7.20469312 -> 7.20283932, change=-0.00185380
+significant_decrease: n=7215, share=49.0649%, area=1803.75 km2
+no_significant_trend: n=956, share=6.5012%, area=239.00 km2
+significant_increase: n=6534, share=44.4339%, area=1633.50 km2
+Warnings: none
+Outputs: demo\outputs

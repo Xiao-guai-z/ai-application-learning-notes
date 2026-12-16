@@ -1,0 +1,2 @@
+Rendered figures: demo\outputs\figures
+Rendered report: demo\outputs\report.md

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一个可安装、可调用、可复现的土壤属性时空趋势诊断 Skill。以 2025 年 Geoscience Data Journal 的依安县 2009–2020 年土壤 pH 数据做真实演示。">
+  <meta name="theme-color" content="#143b34">
+  <meta property="og:title" content="土时 · 土壤 pH 时空演变诊断 Skill">
+  <meta property="og:description" content="区域均值几乎没动，内部变化方向却并存。看一个自建 Skill 如何从逐年栅格得到可核查的证据。">
+  <title>土时 · 土壤 pH 时空演变诊断 Skill</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header" data-header>
+    <nav class="nav shell" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="土时，返回首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">土时<small>SOIL · TIME</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-nav-toggle>
+        <span></span><span></span><span class="sr-only">打开导航</span>
+      </button>
+      <div class="nav-links" id="nav-links" data-nav-links>
+        <a href="#finding">主要结论</a>
+        <a href="#paper">研究文献</a>
+        <a href="#skill">Skill 设计</a>
+        <a href="#demo">真实演示</a>
+        <a href="#evidence">复现证据</a>
+        <a class="nav-repo" href="https://github.com/Xiao-guai-z/ai-application-learning-notes/tree/main/soil-spatiotemporal-trends" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-contours" aria-hidden="true"></div>
+      <div class="hero-grid shell">
+        <div class="hero-copy">
+          <p class="eyebrow light"><span>AI 课程项目</span> 自建 Codex Skill</p>
+          <h1>让土壤 pH 的<br><em>时空演变</em>有迹可循。</h1>
+          <p class="hero-lead">从一组逐年 GeoTIFF 出发，检验每个像元的变化方向与显著性，再把数字变成可追溯的地图、图表和结论。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#finding">先看结论 <span aria-hidden="true">↓</span></a>
+            <a class="button ghost" href="#skill">查看 Skill 如何工作</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>12</dt><dd>年逐年栅格<br><small>2009—2020</small></dd></div>
+            <div><dt>500 m</dt><dd>空间分辨率<br><small>EPSG:32652</small></dd></div>
+            <div><dt>14,705</dt><dd>共同有效像元<br><small>3,676.25 km²</small></dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-label="技能演示的趋势分类图预览">
+          <div class="orbit orbit-a" aria-hidden="true"></div>
+          <div class="orbit orbit-b" aria-hidden="true"></div>
+          <figure class="hero-map-card">
+            <div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>trend_class_map.png</span><span class="window-tag">REAL OUTPUT</span></div>
+            <img src="assets/figures/trend_class_map.png" alt="2009 至 2020 年依安县土壤 pH 的逐像元 Mann–Kendall 趋势分类图：珊瑚色为显著下降，灰米色为无显著单调趋势，青绿色为显著上升。" width="1880" height="1510">
+          </figure>
+          <div class="float-card float-change"><span>区域均值净变化</span><strong>−0.001854</strong><small>pH 单位 · 2009 → 2020</small></div>
+          <div class="float-card float-split"><span class="split-dot down"></span><span><b>49.06%</b> 显著下降</span><span class="split-dot up"></span><span><b>44.43%</b> 显著上升</span></div>
+        </div>
+      </div>
+      <div class="hero-foot shell">
+        <span>真实数据 · 可复现代码 · 开放许可</span>
+        <span class="hero-rule"></span>
+        <span>向下阅读 <b aria-hidden="true">↓</b></span>
+      </div>
+    </section>
+
+    <section class="section findings" id="finding">
+      <div class="shell">
+        <div class="section-intro split-intro reveal">
+          <div>
+            <p class="eyebrow"><span>01</span> 主要结论 · FINDINGS</p>
+            <h2>区域均值几乎没动，<br>内部变化却<em>方向并存</em>。</h2>
+          </div>
+          <div class="intro-copy">
+            <p>年均 pH 从 <strong>7.204693</strong> 缓降到 <strong>7.202839</strong>，全期只差 0.001854 个 pH 单位。可是，逐像元检验看到的并不是一片静止。</p>
+            <p class="aside-note">均值反映净变化；显著像元占比反映变化在哪里、方向是否一致。两种口径要一起读。</p>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card reveal">
+            <div class="metric-top"><span class="metric-index">A</span><span class="delta-chip">2009 → 2020</span></div>
+            <p class="metric-value"><span>−</span>0.001854<small>pH 单位</small></p>
+            <h3>区域年均值的净变化</h3>
+            <p>相当于相对下降 0.0257%。方向为降，但幅度远小于空间内部的分化。</p>
+            <div class="metric-bar neutral"><span style="width:100%"></span></div>
+          </article>
+          <article class="metric-card dec reveal">
+            <div class="metric-top"><span class="metric-index">B</span><span class="delta-chip sink">Z &lt; −2.58</span></div>
+            <p class="metric-value">49.06<small>%</small></p>
+            <h3>面积呈显著下降趋势</h3>
+            <p>7,215 个像元，折合 1,803.75 km²。斜率中位数为 −0.002776 pH 单位/年。</p>
+            <div class="metric-bar coral"><span style="width:49.06%"></span></div>
+          </article>
+          <article class="metric-card inc reveal">
+            <div class="metric-top"><span class="metric-index">C</span><span class="delta-chip rise">Z &gt; 2.58</span></div>
+            <p class="metric-value">44.43<small>%</small></p>
+            <h3>面积呈显著上升趋势</h3>
+            <p>6,534 个像元，折合 1,633.50 km²。斜率中位数为 +0.002638 pH 单位/年。</p>
+            <div class="metric-bar teal"><span style="width:44.43%"></span></div>
+          </article>
+          <article class="metric-card quiet reveal">
+            <div class="metric-top"><span class="metric-index">D</span><span class="delta-chip">共同有效范围</span></div>
+            <p class="metric-value">6.50<small>%</small></p>
+            <h3>无显著单调趋势</h3>
+            <p>956 个像元、239.00 km²。其余像元在约 99% 置信水平下呈现方向显著的单调趋势。</p>
+            <div class="metric-bar grey"><span style="width:6.5%"></span></div>
+          </article>
+        </div>
+
+        <aside class="insight-strip reveal">
+          <div class="insight-mark" aria-hidden="true">i</div>
+          <div><strong>最重要的发现：统计显著，并不自动等于幅度很大。</strong><span>逐像元斜率跨度为 −0.015934 至 +0.019658 pH 单位/年，正负方向在空间上成片交错；而区域均值只发生了很小的净变化。</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section paper-section" id="paper">
+      <div class="shell">
+        <div class="paper-grid">
+          <div class="paper-copy reveal">
+            <p class="eyebrow"><span>02</span> 研究文献 · LITERATURE ANCHOR</p>
+            <h2>从近三年的黑土区研究，<br>找到真实的数据起点。</h2>
+            <p class="lead">依安县位于东北黑土区与松嫩平原的交汇地带。Li 等研究者利用 2009–2020 年多年土壤测试数据，通过时空克里金重建了 pH、有机质、全氮和有效钾的 500 m 年度曲面。</p>
+            <blockquote>黑土区农田的土壤属性，<br>如何随时间与空间演变？</blockquote>
+            <p>论文发表于 2025 年，开放获取。作者公开了逐年栅格，使我们能在一个与土壤属性时空演变直接相关的问题上，用真实数据检验 Skill。</p>
+            <div class="paper-actions">
+              <a class="text-link coral-link" href="https://doi.org/10.1002/gdj3.70012" target="_blank" rel="noopener">论文 DOI <span>↗</span></a>
+              <a class="text-link teal-link" href="https://doi.org/10.5281/zenodo.13978751" target="_blank" rel="noopener">数据 DOI <span>↗</span></a>
+              <a class="text-link ink-link" href="https://github.com/Xiao-guai-z/ai-application-learning-notes/raw/main/soil-spatiotemporal-trends/demo/data/literature/Li_et_al_2025_Geoscience_Data_Journal.pdf" target="_blank" rel="noopener">开放获取 PDF <span>↗</span></a>
+            </div>
+          </div>
+
+          <aside class="article-card reveal">
+            <div class="article-top"><span>GEOSCIENCE DATA JOURNAL</span><span>2025</span></div>
+            <div class="article-volume"><b>12</b><span>(3)<br>e70012</span><em>OPEN<br>ACCESS</em></div>
+            <h3>A Spatiotemporal Dataset of Soil Properties in Northeast China Based on Soil Sampling and Interpolation From 2009 to 2020</h3>
+            <p class="authors">Shuzhen Li · Jieyong Wang · Xu Lin · Yaqun Liu</p>
+            <dl class="article-meta">
+              <div><dt>在线发表</dt><dd>2025 年 6 月</dd></div>
+              <div><dt>数据平台</dt><dd>Zenodo · 2024-10-23</dd></div>
+              <div><dt>许可</dt><dd>CC BY 4.0</dd></div>
+              <div><dt>演示对象</dt><dd>12 个原始 pH GeoTIFF</dd></div>
+            </dl>
+            <div class="article-stamp" aria-hidden="true">VERIFIED<br>PRIMARY<br>SOURCE</div>
+          </aside>
+        </div>
+
+        <div class="research-path reveal" aria-label="从原始研究到本次复算的路径">
+          <div><span>01</span><b>2009—2020</b><small>依安县多年土壤测试</small></div>
+          <i aria-hidden="true">→</i>
+          <div><span>02</span><b>时空克里金</b><small>论文作者重建逐年曲面</small></div>
+          <i aria-hidden="true">→</i>
+          <div><span>03</span><b>Zenodo 数据</b><small>2024 年开放共享</small></div>
+          <i aria-hidden="true">→</i>
+          <div class="active"><span>04</span><b>本 Skill 复算</b><small>只诊断发布栅格中的趋势</small></div>
+        </div>
+        <p class="scope-note reveal"><strong>演示范围：</strong>重算 Theil–Sen 趋势与 Mann–Kendall 显著性；不重新插值，也不把对模型曲面的再分析说成对原始观测的独立验证。</p>
+      </div>
+    </section>
+
+    <section class="section skill-section" id="skill">
+      <div class="shell">
+        <div class="skill-head reveal">
+          <p class="eyebrow light"><span>03</span> 自建 SKILL · METHOD DESIGN</p>
+          <h2>把研究判断写进流程，<br>让 Agent 按<em>证据</em>工作。</h2>
+          <p>Skill 用说明文件约束分析语义，用确定性脚本完成数值计算。Agent 知道何时使用方法、何时停止、怎样解释；同一批输入能得到相同的统计量。</p>
+        </div>
+
+        <div class="skill-layout">
+          <div class="principle-list reveal">
+            <article><span>01</span><div><h3>先约定分析语义</h3><p>确认目标属性、单位、土层、年份和网格；深度或单位不一致时先处理，无法对应的图层拒绝混合。</p></div></article>
+            <article><span>02</span><div><h3>把缺失当作证据的一部分</h3><p>识别 NoData 与哨兵值，同时报告逐年覆盖和共同有效像元。未覆盖的米色区域不能写成“稳定”。</p></div></article>
+            <article><span>03</span><div><h3>稳健估计与显著性分开计算</h3><p>逐像元取 Theil–Sen 斜率，再用含结值修正和连续性校正的双侧 Mann–Kendall 检验判断方向是否稳定。</p></div></article>
+            <article><span>04</span><div><h3>结论必须回到数据边界</h3><p>区分栅格趋势、实测证据与因果解释；报告效应幅度、不确定性、空间依赖和插值来源。</p></div></article>
+          </div>
+
+          <div class="terminal-card reveal" aria-label="运行命令示例">
+            <div class="terminal-bar"><span><i></i><i></i><i></i></span><b>soil-spatiotemporal-trends / scripts</b><em>bash</em></div>
+            <pre><code><span class="c-muted"># 1 · 逐像元趋势诊断</span>
+<span class="c-teal">python</span> scripts/soil_trends.py \
+  <span class="c-arg">--input</span> demo/data/PH \
+  <span class="c-arg">--pattern</span> <span class="c-str">"PH_*.tif"</span> \
+  <span class="c-arg">--property</span> <span class="c-str">"soil pH"</span> <span class="c-arg">--unit</span> <span class="c-str">"pH units"</span> \
+  <span class="c-arg">--alpha</span> 0.01 \
+  <span class="c-arg">--output</span> demo/outputs
+
+<span class="c-muted"># 2 · 图表与可追溯报告</span>
+<span class="c-teal">python</span> scripts/render_report.py \
+  <span class="c-arg">--analysis-dir</span> demo/outputs</code></pre>
+            <div class="terminal-foot"><span class="pulse"></span><span>确定性脚本 · 相同输入，相同统计量</span></div>
+          </div>
+        </div>
+
+        <div class="invoke-card reveal">
+          <div class="invoke-label"><span>在 Codex 中调用</span><code>$soil-spatiotemporal-trends</code></div>
+          <p>“分析这组逐年土壤 pH 栅格，先检查网格和缺失像元，再完成 Theil–Sen 趋势、Mann–Kendall 检验和空间可视化。”</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo">
+      <div class="shell">
+        <div class="section-intro split-intro reveal">
+          <div>
+            <p class="eyebrow"><span>04</span> 真实调用 · LIVE DEMONSTRATION</p>
+            <h2>一次真实调用，<br>四张可以核查的证据图。</h2>
+          </div>
+          <div class="intro-copy">
+            <p>2026 年 12 月 16 日，我们让 Skill 脚本读取论文公开的 12 个 pH 栅格。输入未改动，运行没有人工指定趋势分类；图上的每个数字都来自同一次计算。</p>
+            <p class="aside-note">点击任意图片可放大查看。图中标签用英文绘制，以便在不同环境中稳定复现。</p>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <figure class="figure-card wide reveal">
+            <button class="figure-image lightbox-trigger" type="button" data-lightbox-src="assets/figures/annual_trajectory.png" data-lightbox-caption="图 01 · 2009–2020 年区域土壤 pH 年度均值的变化。">
+              <img src="assets/figures/annual_trajectory.png" alt="折线图：土壤 pH 年有效区均值从 2009 年的 7.204693 逐步下降到 2020 年的 7.202839，净变化为负 0.001854。" width="1840" height="940" loading="lazy">
+              <span class="zoom-hint">放大 <b>↗</b></span>
+            </button>
+            <figcaption><div class="fig-label">图 01 <span>时间维度</span></div><h3>均值在下降，幅度却很小。</h3><p>纵轴被放大以显示八位小数级别的差异。逐年均值呈单调缓降，但净变化只有 −0.001854 pH 单位；图中没有不确定性区间，因为这一计算只汇总已发布栅格。</p></figcaption>
+          </figure>
+
+          <figure class="figure-card wide reveal">
+            <button class="figure-image lightbox-trigger" type="button" data-lightbox-src="assets/figures/spatial_snapshots.png" data-lightbox-caption="图 02 · 2009、2015、2020 年依安县土壤 pH 的空间分布，三幅图使用同一色标。">
+              <img src="assets/figures/spatial_snapshots.png" alt="三个并排地图分别显示 2009、2015、2020 年依安县 pH 空间分布，统一色标从蓝色低值到红色高值。" width="1880" height="1122" loading="lazy">
+              <span class="zoom-hint">放大 <b>↗</b></span>
+            </button>
+            <figcaption><div class="fig-label">图 02 <span>空间格局</span></div><h3>年度曲面保留了清晰的空间差异。</h3><p>蓝到红表示 pH 由低到高，三个年份共用同一色标。低值区与高值区的总体格局在各年之间具有连续性，局部差异则藏在细微的年度变化里。</p></figcaption>
+          </figure>
+
+          <div class="gallery-pair">
+            <figure class="figure-card reveal">
+              <button class="figure-image tall lightbox-trigger" type="button" data-lightbox-src="assets/figures/slope_map.png" data-lightbox-caption="图 03 · 每个像元年度土壤 pH 的 Theil–Sen 斜率。">
+                <img src="assets/figures/slope_map.png" alt="逐年 pH 的 Theil–Sen 斜率地图，橙色负斜率与青绿色正斜率成片分布，中位斜率负 0.000184。" width="1560" height="1670" loading="lazy">
+                <span class="zoom-hint">放大 <b>↗</b></span>
+              </button>
+              <figcaption><div class="fig-label">图 03 <span>变化速率</span></div><h3>斜率的方向与强弱都在变化。</h3><p>橙色为负斜率、青绿色为正斜率，色标以零为中心。像元斜率从 −0.015934 到 +0.019658 pH 单位/年，正值与负值均不是零星噪点，而是形成片状与带状结构。</p></figcaption>
+            </figure>
+
+            <figure class="figure-card reveal">
+              <button class="figure-image tall lightbox-trigger" type="button" data-lightbox-src="assets/figures/trend_class_map.png" data-lightbox-caption="图 04 · 逐像元 Mann–Kendall 显著性分类与面积统计。">
+                <img src="assets/figures/trend_class_map.png" alt="趋势分类地图：珊瑚色显著下降占 49.06%，灰米色无显著趋势占 6.50%，青绿色显著上升占 44.43%。" width="1880" height="1510" loading="lazy">
+                <span class="zoom-hint">放大 <b>↗</b></span>
+              </button>
+              <figcaption><div class="fig-label">图 04 <span>统计显著性</span></div><h3>两种相反趋势，都获得了显著性支持。</h3><p>α = 0.01 的双侧检验下，显著下降覆盖 49.06% 的共同有效像元，显著上升覆盖 44.43%。米色表示无显著单调趋势；图中空白才是共同有效范围之外。</p></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section evidence-section" id="evidence">
+      <div class="shell">
+        <div class="section-intro split-intro reveal">
+          <div>
+            <p class="eyebrow"><span>05</span> 复现证据 · REPRODUCIBILITY</p>
+            <h2>把复算结果，<br>与论文逐项对齐。</h2>
+          </div>
+          <div class="intro-copy"><p>本次复算以 α = 0.01 对应的双侧临界值判定显著，并在该数据上得到与论文规定 <code>|Z| &gt; 2.58</code> 相同的像元分类。显著上升与下降的面积都精确复现到 0.25 km² 的单像元尺度。</p></div>
+        </div>
+
+        <div class="evidence-grid">
+          <div class="run-log reveal">
+            <div class="terminal-bar"><span><i></i><i></i><i></i></span><b>实际运行输出</b><em>2026-12-16</em></div>
+            <pre><code><span class="c-muted">$ python skills/soil-spatiotemporal-trends/scripts/soil_trends.py ...</span>
+Analyzed <span class="c-teal">12 years</span> (2009-2020), soil pH, unit=pH units
+Grid 133x174, common valid pixels=<span class="c-teal">14705/23142</span>
+Available-area mean: <span class="c-num">7.20469312 -&gt; 7.20283932</span>, change=-0.00185380
+
+<span class="c-coral">significant_decrease</span>: n=7215, share=49.0649%, area=1803.75 km2
+no_significant_trend: n=956, share=6.5012%, area=239.00 km2
+<span class="c-teal">significant_increase</span>: n=6534, share=44.4339%, area=1633.50 km2
+Warnings: none
+Outputs: demo/outputs</code></pre>
+            <div class="terminal-foot"><span class="pulse"></span><span>原始 stdout 保存在 demo/outputs/analysis_stdout.txt</span></div>
+          </div>
+
+          <div class="comparison-card reveal">
+            <div class="comparison-head"><span>核对指标</span><span>论文报告</span><span>Skill 复算</span></div>
+            <div class="comparison-row"><b>2009 年均值</b><span>7.205</span><span class="match">7.204693 <i>≈</i></span></div>
+            <div class="comparison-row"><b>2020 年均值</b><span>7.203</span><span class="match">7.202839 <i>≈</i></span></div>
+            <div class="comparison-row accent-down"><b>显著下降面积</b><span>1,803.75 km²</span><span>1,803.75 km² <i>✓</i></span></div>
+            <div class="comparison-row accent-up"><b>显著上升面积</b><span>1,633.50 km²</span><span>1,633.50 km² <i>✓</i></span></div>
+            <div class="comparison-note"><span aria-hidden="true">i</span><p>论文正文列出的面积对应 7,215 与 6,534 个像元，本流程逐一复现。论文印出的占比为 49.02% 与 44.39%；用本栅格共同有效像元 14,705 重算则为 49.06% 与 44.43%，相差约 0.04 个百分点。本演示保留可核查的原始分母与分子。</p></div>
+          </div>
+        </div>
+
+        <div class="repro-strip reveal">
+          <div><span class="repro-icon">SHA</span><b>输入可追溯</b><small>原始压缩包 MD5 与 Zenodo 一致；12 个 TIFF 的 SHA-256 写入 results.json。</small></div>
+          <div><span class="repro-icon">α</span><b>规则先于结果</b><small>方法、NoData、共同有效核心与检验阈值均由 Skill 预先规定。</small></div>
+          <div><span class="repro-icon">↻</span><b>一条命令重现</b><small>同一环境执行两次，生成相同统计表、像元分类与图件。</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section limits-section">
+      <div class="shell limits-grid">
+        <div class="limits-title reveal">
+          <p class="eyebrow"><span>06</span> 解释边界 · SCIENTIFIC LIMITS</p>
+          <h2>一个可信的结论，<br>也要说清它<em>不能证明什么</em>。</h2>
+          <p>这次分析显示的是发布栅格中的趋势信号。把统计检验做对，与把结论说得过满，是两件不同的事。</p>
+        </div>
+        <div class="limit-list">
+          <article class="reveal"><span>01</span><div><h3>输入是模型重建的栅格</h3><p>原论文用时空克里金生成年度曲面。演示没有重做插值，也没有传播插值误差。论文报告的 pH 交叉验证误差为 MAE 0.65、RMSE 0.76–0.77；年度均值约 0.001854 的净变化很小，不能仅凭它断言已观测到同等幅度的区域酸化。</p></div></article>
+          <article class="reveal"><span>02</span><div><h3>显著性与效应幅度是两回事</h3><p>49.06% 与 44.43% 是拥有方向显著趋势的像元比例。它没有说明每个像元变化了多少，也不能直接换算成土壤退化程度或粮食风险。</p></div></article>
+          <article class="reveal"><span>03</span><div><h3>逐像元检验不是独立重复实验</h3><p>本流程未校正空间自相关及多重比较，因此把占比当作诊断性证据。它适合定位值得关注的空间格局，不能充当区域显著性的独立样本支持率。</p></div></article>
+          <article class="reveal"><span>04</span><div><h3>趋势不等于原因</h3><p>施肥、耕作、气候与母质可能在原研究中提供解释背景；没有研究设计和协变量模型，本 Skill 不把任何局部趋势归因给某个驱动因子。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section install-section" id="install">
+      <div class="shell install-grid">
+        <div class="install-copy reveal">
+          <p class="eyebrow light"><span>07</span> 安装与使用 · USE IT YOURSELF</p>
+          <h2>把“土时”装进你的 Codex。</h2>
+          <p>仓库里的技能目录是自包含的：说明、统计脚本、报告模板逻辑、演示数据、论文与方法说明都在其中。安装后开启新会话，即可用 <code>$soil-spatiotemporal-trends</code> 显式调用。</p>
+          <div class="install-actions">
+            <a class="button primary light-primary" href="https://github.com/Xiao-guai-z/ai-application-learning-notes/tree/main/soil-spatiotemporal-trends" target="_blank" rel="noopener">打开 GitHub 仓库 <span aria-hidden="true">↗</span></a>
+            <a class="button ghost light-ghost" href="https://github.com/Xiao-guai-z/ai-application-learning-notes/issues" target="_blank" rel="noopener">提交使用反馈</a>
+          </div>
+        </div>
+        <div class="install-steps reveal">
+          <div class="install-step"><span>1</span><div><b>获取仓库并安装技能</b><code>git clone https://github.com/Xiao-guai-z/ai-application-learning-notes.git</code><code>Copy-Item -Recurse .\ai-application-learning-notes\soil-spatiotemporal-trends\skills\soil-spatiotemporal-trends "$HOME\.codex\skills\"</code></div></div>
+          <div class="install-step"><span>2</span><div><b>开启新会话并调用</b><code>使用 $soil-spatiotemporal-trends 分析我的逐年土壤栅格</code></div></div>
+          <div class="install-step"><span>3</span><div><b>提供数据与语义</b><p>说明目标属性、单位、土层、年份范围和 TIFF 目录。Agent 会先核验网格与缺失，再运行分析和可视化。</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand"><a class="brand light-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-text">土时<small>SOIL · TIME</small></span></a><p>面向土壤属性时空演变研究的可复用分析 Skill。</p></div>
+      <div><h3>引用与来源</h3><p>Li, S., Wang, J., Lin, X., &amp; Liu, Y. (2025). <i>Geoscience Data Journal</i>, 12(3), e70012. <a href="https://doi.org/10.1002/gdj3.70012">doi:10.1002/gdj3.70012</a></p><p>数据：Zenodo, <a href="https://doi.org/10.5281/zenodo.13978751">doi:10.5281/zenodo.13978751</a>。</p></div>
+      <div><h3>开放许可</h3><p>Skill 源代码采用 MIT License；演示使用的论文与数据采用 CC BY 4.0。再分发或改编时请保留署名。</p><p>本项目为课程演示与独立复算，不代表原论文作者的评价或背书。</p></div>
+    </div>
+    <div class="shell footer-bottom"><span>© 2026 土时 · Soil Spatiotemporal Trends</span><span>Built with evidence, not guesswork.</span></div>
+  </footer>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览" hidden data-lightbox>
+    <button type="button" class="lightbox-close" aria-label="关闭预览" data-lightbox-close>×</button>
+    <figure><img alt="" data-lightbox-image><figcaption data-lightbox-caption></figcaption></figure>
+  </div>
+</body>
+</html>
